@@ -794,7 +794,7 @@ function newPhoto() {
       <div class="fgroup">
         <label>Or Upload File</label>
         <div class="upload-area" onclick="document.getElementById('np-file').click()">
-          Click to upload image (stored locally — 1–2MB recommended)
+          Click to upload image (up to 25MB)
         </div>
         <input type="file" id="np-file" accept="image/*" style="display:none" onchange="handlePhotoUpload(this,'np-url')">
       </div>
@@ -809,7 +809,7 @@ function newPhoto() {
 function handlePhotoUpload(input, targetId) {
   const file = input.files[0];
   if (!file) return;
-  if (file.size > 3 * 1024 * 1024) { notify('File too large — use under 3MB or use a URL instead', 'error'); return; }
+  if (file.size > 25 * 1024 * 1024) { notify('File too large — maximum size is 25MB', 'error'); return; }
   const reader = new FileReader();
   reader.onload = e => {
     const el = document.getElementById(targetId);
